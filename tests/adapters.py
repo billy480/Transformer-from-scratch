@@ -8,6 +8,13 @@ import numpy.typing as npt
 import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
+import sys
+from pathlib import Path
+# 把上级目录 src/my_bpe 加到 sys.path
+sys.path.append(str(Path(__file__).resolve().parents[1] / "cs336_basics"))
+
+from bpe_tokenizer import train_bpe  # 现在可以正常导入
+
 
 
 def run_linear(
@@ -589,4 +596,7 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
+
+    return train_bpe(input_path, vocab_size, special_tokens)
+
     raise NotImplementedError
